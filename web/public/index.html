@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-2xl font-bold">💰 Expense Tracker — พอมีพอเพียง</h1>
+      <div class="text-xs">API: <span id="apiBase"></span></div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="bg-white rounded-xl p-4 shadow">
+        <h2 class="font-semibold mb-2">เพิ่มรายการ</h2>
+        <form id="formCreate" class="grid grid-cols-2 gap-2">
+          <select id="type" class="input col-span-2 md:col-span-1">
+            <option value="expense">รายจ่าย</option>
+            <option value="income">รายรับ</option>
+          </select>
+          <input id="category" class="input col-span-2 md:col-span-1" placeholder="หมวดหมู่ เช่น อาหาร/เดินทาง" required />
+          <input id="amount" type="number" step="0.01" min="0" class="input col-span-2 md:col-span-1" placeholder="จำนวนเงิน" required />
+          <input id="date" type="date" class="input col-span-2 md:col-span-1" />
+          <input id="note" class="input col-span-2" placeholder="หมายเหตุ (ถ้ามี)" />
+          <button class="btn-primary col-span-2">บันทึก</button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow">
+        <h2 class="font-semibold mb-2">เลือกเดือน</h2>
+        <div class="flex gap-2">
+          <input id="month" type="month" class="input" />
+          <button id="btnFilter" class="btn">แสดง</button>
+          <button id="btnClear" class="btn">ล้าง</button>
+        </div>
+        <div class="mt-4 text-sm text-slate-600">Export CSV: <a id="exportLink" class="text-blue-600 underline" href="#">ดาวน์โหลด</a></div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow">
+        <h2 class="font-semibold mb-2">สรุป</h2>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="stat">
+            <div class="stat-label">รายรับ</div>
+            <div class="stat-value" id="sumIncome">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">รายจ่าย</div>
+            <div class="stat-value" id="sumExpense">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">คงเหลือ</div>
+            <div class="stat-value" id="sumBalance">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="font-semibold mb-2">กราฟรายวัน</h2>
+      <div class="h-64">
+        <canvas id="chart"></canvas>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="font-semibold mb-3">รายการทั้งหมด</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b">
+              <th class="th">วันที่</th>
+              <th class="th">ประเภท</th>
+              <th class="th">หมวดหมู่</th>
+              <th class="th">จำนวนเงิน</th>
+              <th class="th">หมายเหตุ</th>
+              <th class="th">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="row-tpl">
+    <tr class="border-b hover:bg-slate-50">
+      <td data-field="date" class="td"></td>
+      <td data-field="type" class="td"></td>
+      <td data-field="category" class="td"></td>
+      <td data-field="amount" class="td text-right"></td>
+      <td data-field="note" class="td"></td>
+      <td class="td">
+        <div class="flex gap-2">
+          <button class="btn-xs" data-act="edit">แก้ไข</button>
+          <button class="btn-xs danger" data-act="del">ลบ</button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
